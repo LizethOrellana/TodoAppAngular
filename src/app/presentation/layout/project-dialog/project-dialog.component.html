@@ -1,0 +1,31 @@
+<div class="dialog-container">
+    <h2 mat-dialog-title class="custom-dialog-title">
+        <span class="title-icon">📂</span> Select Workspace
+    </h2>
+
+    <mat-dialog-content class="custom-dialog-content">
+        <p class="dialog-subtitle">Choose an existing project or create a new one to start managing tasks.</p>
+
+        <div class="project-list-wrapper">
+            <div class="project-item" *ngFor="let project of projects" (click)="selectProject(project)">
+                <div class="project-avatar">
+                    {{ project.name.charAt(0).toUpperCase() }}
+                </div>
+                <div class="project-info">
+                    <span class="project-name">{{ project.name }}</span>
+                    <span class="project-status">Active Project</span>
+                </div>
+                <span class="arrow-icon">→</span>
+            </div>
+        </div>
+
+        <div class="add-project-footer">
+            <div class="input-container">
+                <input [(ngModel)]="newProjectName" placeholder="Project name..." class="modern-input" />
+                <button class="btn-add-action" (click)="addProject()" [disabled]="!newProjectName">
+                    Add
+                </button>
+            </div>
+        </div>
+    </mat-dialog-content>
+</div>

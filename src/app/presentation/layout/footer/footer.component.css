@@ -1,0 +1,55 @@
+.app-footer {
+    background-color: var(--bg-darkest);
+    color: var(--text-muted);
+    padding: 2rem 0;
+    margin-top: auto;
+    /* El truco clave: empuja el footer al final */
+    border-top: 1px solid rgba(140, 183, 155, 0.1);
+}
+
+.footer-content {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.footer-content p {
+    font-size: 0.9rem;
+    margin: 0;
+    font-weight: 500;
+}
+
+.footer-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.footer-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: var(--transition-main);
+}
+
+.footer-links a:hover {
+    color: var(--text-active);
+}
+
+/* Responsivo para móviles */
+@media (max-width: 600px) {
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-links {
+        justify-content: center;
+        gap: 1rem;
+    }
+}

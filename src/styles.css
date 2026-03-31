@@ -1,1 +1,64 @@
-/* You can add global styles to this file, and also import other style files */
+/* Asegúrate de que app-menu-bar NO tenga estilos de posicionamiento extra */
+app-menu-bar {
+    display: block;
+    width: 100%;
+    flex-shrink: 0;
+    background-color: #051F20 !important;
+    /* Esto garantiza que mantenga sus 70px de alto */
+}
+
+main {
+    flex: 1 0 auto;
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 50px 20px;
+    /* Espaciado generoso */
+}
+
+.app-footer {
+    /* Forzamos que no se encoja y tenga fondo oscuro */
+    flex-shrink: 0;
+    background-color: #051F20 !important;
+    color: #8CB79B !important;
+    width: 100%;
+
+    /* Le damos una altura mínima real */
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    /* Centra el contenido verticalmente */
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer-content {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-content p {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.footer-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.footer-links a {
+    color: #8CB79B !important;
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: #ffffff !important;
+}

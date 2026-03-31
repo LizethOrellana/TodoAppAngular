@@ -1,0 +1,64 @@
+<div class="project-view-container">
+    <header class="view-header">
+        <div class="brand-info">
+            <div class="icon-badge">📁</div>
+            <div class="text-group">
+                <h2>Projects</h2>
+                <p>Manage and track your active workspace projects</p>
+            </div>
+        </div>
+        <button class="add-btn" (click)="openProjectForm()">
+            <span class="plus-icon">+</span> Add Project
+        </button>
+    </header>
+
+    <div class="data-card">
+        <table class="project-table">
+            <thead>
+                <tr>
+                    <th>Project Name</th>
+                    <th class="actions-header">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let project of projects">
+                    <td class="name-column">
+                        <div class="project-identity">
+                            <span class="indicator-dot"></span>
+                            {{ project.name }}
+                        </div>
+                    </td>
+                    <td class="actions-column">
+                        <div class="button-group">
+                            <button class="icon-btn edit-btn" (click)="editProject(project)"
+                                aria-label="Edit">✏️</button>
+                            <button class="icon-btn delete-btn" (click)="deleteProject(project)"
+                                aria-label="Delete">🗑</button>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="modal-backdrop" *ngIf="isFormOpen">
+        <div class="dialog-box">
+            <div class="dialog-header">
+                <h3>New Project</h3>
+                <button class="close-x" (click)="closeProjectForm()">×</button>
+            </div>
+
+            <div class="dialog-body">
+                <div class="input-field">
+                    <label>Project Title</label>
+                    <input type="text" [(ngModel)]="newProject.name" placeholder="e.g. Website Redesign">
+                </div>
+            </div>
+
+            <div class="dialog-footer">
+                <button class="cancel-link" (click)="closeProjectForm()">Cancel</button>
+                <button class="submit-btn" (click)="createProject()">Save Project</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,62 @@
+.menu-bar {
+    /* Verde oscuro intenso directo */
+    background-color: #051F20 !important;
+    height: 80px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    border: none;
+}
+
+.nav-container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo {
+    color: #ffffff !important;
+    /* Blanco puro */
+    font-weight: 800;
+    font-size: 1.5rem;
+    text-decoration: none;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.8) !important;
+    /* Blanco suave */
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 0.7rem 1.2rem;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+/* Hover: Fondo un poco más claro para que se note */
+.nav-links li a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff !important;
+}
+
+/* ESTADO ACTIVO: El que resalta mucho */
+.nav-links li a.active {
+    background-color: #DBF0DD !important;
+    /* Tu verde claro (text-active) */
+    color: #051F20 !important;
+    /* Texto oscuro para que se lea */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}

@@ -1,0 +1,92 @@
+<div class="task-manager-container">
+    <div class="toolbar-card">
+        <div class="brand-group">
+            <div class="brand-icon">📑</div>
+            <div class="brand-text">
+                <h2>Tasks</h2>
+                <p>Detailed management</p>
+            </div>
+        </div>
+        <div class="filter-group">
+            <div class="select-wrapper">
+                <select [(ngModel)]="selectedProjectId" (change)="onProjectChange()" class="custom-select">
+                    <option value="">-- Selecciona un proyecto --</option>
+                    <option *ngFor="let project of Projects" [value]="project.id">
+                        {{ project.name }}
+                    </option>
+                </select>
+            </div>
+
+            <div class="search-wrapper">
+                <span class="search-icon">🔍</span>
+                <input type="text" placeholder="Buscar tarea..." [(ngModel)]="searchText" (input)="filterTasks()"
+                    class="search-input" />
+            </div>
+        </div>
+
+        <div class="toggle-group">
+            <label class="switch">
+                <input type="checkbox" [(ngModel)]="showDeleted" (change)="toggleDeleted()" />
+                <span class="slider"></span>
+            </label>
+            <span class="toggle-label">Mostrar eliminados</span>
+        </div>
+    </div>
+
+    <div *ngIf="!selectedProjectId" class="empty-state-card">
+        <div class="empty-icon">📂</div>
+        <p>Selecciona un proyecto para gestionar las tareas activas</p>
+    </div>
+
+    <div class="data-card" *ngIf="selectedProjectId">
+        <table class="custom-table">
+            <thead>
+                <tr>
+                    <th>Título</th>
+                    <th>Descripción</th>
+                    <th>Estado</th>
+                    <th class="text-right">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let task of paginatedTasks" [class.row-deleted]="task.status === 'Deleted'">
+                    <td class="font-bold">{{ task.title }}</td>
+                    <td class="text-muted">
+                        <span *ngIf="task.description; else noDesc">
+                            {{ task.description }}
+                        </span>
+                        <ng-template #noDesc><i class="opacity-50">Sin descripción</i></ng-template>
+                    </td>
+                    <td>
+                        <span class="status-badge" [attr.data-status]="task.status">
+                            {{ task.status }}
+                        </span>
+                    </td>
+                    <td class="text-right">
+                        <div class="action-buttons">
+                            <ng-container *ngIf="task.status !== 'Deleted'; else deletedActions">
+                                <button class="btn-icon edit" (click)="editTask(task)" title="Editar">✏️</button>
+                                <button class="btn-icon delete" (click)="deleteTask(task)" title="Eliminar">🗑</button>
+                            </ng-container>
+                            <ng-template #deletedActions>
+                                <button class="btn-icon restore" (click)="restoreTask(task)"
+                                    title="Restaurar">♻️</button>
+                            </ng-template>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="pagination-bar">
+            <div class="page-info">
+                Página <b>{{ currentPage }}</b> de {{ totalPages }}
+            </div>
+            <div class="page-buttons">
+                <button (click)="prevPage()" [disabled]="currentPage === 1" class="btn-page">⬅ Anterior</button>
+                <button (click)="nextPage()" [disabled]="currentPage === totalPages" class="btn-page">Siguiente
+                    ➡</button>
+            </div>
+        </div>
+    </div>
+</div>

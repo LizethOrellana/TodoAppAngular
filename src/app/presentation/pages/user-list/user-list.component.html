@@ -1,0 +1,73 @@
+<div class="user-view-container">
+    <header class="view-header">
+        <div class="brand-info">
+            <div class="icon-badge">👤</div>
+            <div class="text-group">
+                <h2>Users</h2>
+                <p>Manage team members and their access levels</p>
+            </div>
+        </div>
+        <button class="add-btn" (click)="openUserForm()">
+            <span class="plus-icon">+</span> Add User
+        </button>
+    </header>
+
+    <div class="data-card">
+        <table class="user-table">
+            <thead>
+                <tr>
+                    <th>Member</th>
+                    <th>Email Address</th>
+                    <th class="actions-header">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let user of users">
+                    <td class="name-column">
+                        <div class="user-identity">
+                            <div class="user-avatar">{{ user.name.charAt(0) }}</div>
+                            <span class="user-name">{{ user.name }}</span>
+                        </div>
+                    </td>
+                    <td class="email-column">
+                        <span class="email-text">{{ user.email }}</span>
+                    </td>
+                    <td class="actions-column">
+                        <div class="button-group">
+                            <button class="icon-btn edit-btn" (click)="editUser(user)" aria-label="Edit">✏️</button>
+                            <button class="icon-btn delete-btn" (click)="deleteUser(user)"
+                                aria-label="Delete">🗑</button>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="modal-backdrop" *ngIf="isFormOpen">
+        <div class="dialog-box">
+            <div class="dialog-header">
+                <h3>New User</h3>
+                <button class="close-x" (click)="closeUserForm()">×</button>
+            </div>
+
+            <div class="dialog-body">
+                <div class="form-grid">
+                    <div class="input-field">
+                        <label>Full Name</label>
+                        <input type="text" [(ngModel)]="newUser.name" placeholder="e.g. John Doe">
+                    </div>
+                    <div class="input-field">
+                        <label>Email Address</label>
+                        <input type="email" [(ngModel)]="newUser.email" placeholder="john@example.com">
+                    </div>
+                </div>
+            </div>
+
+            <div class="dialog-footer">
+                <button class="cancel-link" (click)="closeUserForm()">Cancel</button>
+                <button class="submit-btn" (click)="createUser()">Create Account</button>
+            </div>
+        </div>
+    </div>
+</div>

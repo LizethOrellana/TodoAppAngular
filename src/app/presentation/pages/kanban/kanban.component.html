@@ -1,0 +1,158 @@
+<div class="kanban-view-container">
+    <header class="view-header">
+        <div class="brand-info">
+            <div class="icon-badge">📋</div>
+            <div class="text-group">
+                <h2>{{ selectedProject.name }}</h2>
+                <p>Drag and drop tasks to update progress</p>
+            </div>
+        </div>
+        <button class="add-btn" (click)="openModal()">
+            <span class="plus-icon">+</span> New Task
+        </button>
+    </header>
+
+    <div class="kanban-board">
+        <div class="kanban-column">
+            <div class="column-header pending-border">
+                <h3>Pending</h3>
+                <span class="task-count">{{pending.length}}</span>
+            </div>
+
+            <div class="task-list" cdkDropList id="pending" [cdkDropListData]="pending"
+                [cdkDropListConnectedTo]="['inprocess', 'done']" (cdkDropListDropped)="drop($event)">
+
+                <div *ngFor="let task of pending" cdkDrag class="task-card">
+                    <div class="task-content">
+                        <div class="task-header">
+                            <strong>{{ task.title }}</strong>
+                            <div class="task-actions">
+                                <button class="action-mini" (click)="editTask(task)">✏️</button>
+                                <button class="action-mini" (click)="deleteTask(task)">🗑</button>
+                            </div>
+                        </div>
+                        <p class="task-desc" *ngIf="task.description">{{ task.description }}</p>
+                        <p class="task-user">
+                            👤 {{ getUserName(task.userId) }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="kanban-column">
+            <div class="column-header process-border">
+                <h3>In Process</h3>
+                <span class="task-count">{{inprocess.length}}</span>
+            </div>
+
+            <div class="task-list" cdkDropList id="inprocess" [cdkDropListData]="inprocess"
+                [cdkDropListConnectedTo]="['pending', 'done']" (cdkDropListDropped)="drop($event)">
+
+                <div *ngFor="let task of inprocess" cdkDrag class="task-card">
+                    <div class="task-content">
+                        <div class="task-header">
+                            <strong>{{ task.title }}</strong>
+                            <div class="task-actions">
+                                <button class="action-mini" (click)="editTask(task)">✏️</button>
+                                <button class="action-mini" (click)="deleteTask(task)">🗑</button>
+                            </div>
+                        </div>
+                        <p class="task-desc" *ngIf="task.description">{{ task.description }}</p>
+                        <p class="task-user">
+                            👤 {{ getUserName(task.userId) }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="kanban-column">
+            <div class="column-header done-border">
+                <h3>Done</h3>
+                <span class="task-count">{{done.length}}</span>
+            </div>
+
+            <div class="task-list" cdkDropList id="done" [cdkDropListData]="done"
+                [cdkDropListConnectedTo]="['pending', 'inprocess']" (cdkDropListDropped)="drop($event)">
+
+                <div *ngFor="let task of done" cdkDrag class="task-card task-done">
+                    <div class="task-content">
+                        <div class="task-header">
+                            <strong>{{ task.title }}</strong>
+                            <div class="task-actions">
+                                <button class="action-mini" (click)="editTask(task)">✏️</button>
+                                <button class="action-mini" (click)="deleteTask(task)">🗑</button>
+                            </div>
+                        </div>
+                        <p class="task-desc" *ngIf="task.description">{{ task.description }}</p>
+                        <p class="task-user">
+                            👤 {{ getUserName(task.userId) }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-backdrop" *ngIf="showModal">
+    <div class="dialog-box">
+        <div class="dialog-header">
+            <h3>Nueva Tarea</h3>
+            <button class="close-x" (click)="closeModal()">×</button>
+        </div>
+
+        <form #taskForm="ngForm" (ngSubmit)="taskForm.valid && createTask()" class="dialog-body">
+            <div class="form-grid">
+
+                <div class="input-field">
+                    <label>Título <span class="required">*</span></label>
+                    <input type="text" [(ngModel)]="newTask.title" name="title" #title="ngModel" required
+                        placeholder="¿Qué hay que hacer?" />
+                    <small class="error-msg" *ngIf="title.invalid && title.touched">
+                        El título es obligatorio.
+                    </small>
+                </div>
+
+                <div class="input-field">
+                    <label>Descripción <span class="required">*</span></label>
+                    <textarea [(ngModel)]="newTask.description" name="description" #desc="ngModel" rows="3" required
+                        placeholder="Detalles adicionales..."></textarea>
+                    <small class="error-msg" *ngIf="desc.invalid && desc.touched">
+                        La descripción es obligatoria.
+                    </small>
+                </div>
+
+                <div class="form-row">
+                    <div class="input-field">
+                        <label>Estado</label>
+                        <select [(ngModel)]="newTask.status" name="status">
+                            <option value="Pending">Pendiente</option>
+                            <option value="InProcess">En Proceso</option>
+                            <option value="Done">Completado</option>
+                        </select>
+                    </div>
+
+                    <div class="input-field">
+                        <label>Asignar Usuario</label>
+                        <select [(ngModel)]="newTask.userId" name="userId">
+                            <option [ngValue]="undefined">Sin asignar</option>
+                            <option *ngFor="let user of users" [ngValue]="user.id">{{ user.name }}</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dialog-footer">
+                <button type="button" class="cancel-link" (click)="closeModal()">Cancelar</button>
+
+                <button type="submit" class="submit-btn" [disabled]="taskForm.invalid"
+                    [style.opacity]="taskForm.invalid ? '0.5' : '1'"
+                    [style.cursor]="taskForm.invalid ? 'not-allowed' : 'pointer'">
+                    Guardar Tarea
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
