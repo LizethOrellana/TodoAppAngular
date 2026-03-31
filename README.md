@@ -1,27 +1,90 @@
-# TodoAppWeb
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.9.
+---
 
-## Development server
+# 2. README — ANGULAR (frontend web repo)
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+```md
+#  Task Management Web App
 
-## Code scaffolding
+##  Descripción
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+Aplicación web desarrollada en Angular para la gestión de tareas tipo Kanban.  
+Permite organizar tareas por proyecto, gestionar usuarios y visualizar el progreso mediante un tablero interactivo.
 
-## Build
+Esta aplicación consume una API desarrollada en ASP.NET Core.
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+---
 
-## Running unit tests
+##  Tecnologías
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+- Angular
+- TypeScript
+- Angular Material
+- RxJS
+- CDK Drag & Drop
+- HTTP Client
 
-## Running end-to-end tests
+---
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+##  Funcionalidades
 
-## Further help
+- Selección de proyectos
+- Creación y edición de tareas
+- Asignación de usuarios
+- Tablero Kanban (drag & drop)
+- Cambio de estado en tiempo real
+- Soft delete de tareas
+- Restauración de tareas
+- Búsqueda de tareas
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+---
+
+##  Flujo de uso
+
+- Seleccionar proyecto
+- Visualizar tareas por estado
+- Crear nuevas tareas
+- Editar o eliminar tareas
+- Mover tareas entre columnas
+
+---
+
+##  Integración
+
+La aplicación se conecta a una API REST:
+
+ Backend: ASP.NET Core  
+ Comunicación: HTTP + SignalR
+
+---
+
+##  Arquitectura
+
+Se utilizó una estructura modular:
+
+- Components → UI
+- Services → lógica de comunicación
+- Models → estructuras de datos
+- Infrastructure → acceso a API
+
+---
+
+##  Estructura
+
+src/
+├── app/
+│ ├── components/
+│ ├── services/
+│ ├── models/
+│ ├── pages/
+
+
+---
+
+## ▶️ Ejecución
+
+```bash
+npm install
+ng serve
+
+Backend: 'https://github.com/LizethOrellana/TodoApp.Api'
