@@ -1,0 +1,148 @@
+/* --- Dialog Container & Title --- */
+.custom-dialog-title {
+    background-color: var(--bg-darkest);
+    color: var(--text-active) !important;
+    margin: 0 !important;
+    padding: 1.5rem 2rem !important;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+}
+
+.title-icon {
+    font-size: 1.4rem;
+}
+
+.dialog-subtitle {
+    color: #64748b;
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.4;
+}
+
+.custom-dialog-content {
+    padding: 1.5rem 2rem !important;
+    background: #ffffff;
+}
+
+/* --- Project List Styling --- */
+.project-list-wrapper {
+    max-height: 250px;
+    overflow-y: auto;
+    margin-bottom: 2rem;
+    padding-right: 4px;
+}
+
+/* Custom Scrollbar for the list */
+.project-list-wrapper::-webkit-scrollbar {
+    width: 5px;
+}
+
+.project-list-wrapper::-webkit-scrollbar-thumb {
+    background: #e2e8f0;
+    border-radius: 10px;
+}
+
+.project-item {
+    display: flex;
+    align-items: center;
+    padding: 0.85rem 1rem;
+    margin-bottom: 0.75rem;
+    border-radius: 12px;
+    background: #f8faf9;
+    border: 1px solid #edf2ef;
+    cursor: pointer;
+    transition: var(--transition-main);
+}
+
+.project-item:hover {
+    background: var(--text-active);
+    border-color: var(--text-muted);
+    transform: translateX(5px);
+}
+
+.project-avatar {
+    width: 40px;
+    height: 40px;
+    background: var(--accent-main);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-weight: 700;
+    margin-right: 12px;
+}
+
+.project-info {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.project-name {
+    font-weight: 600;
+    color: var(--bg-darkest);
+    font-size: 0.95rem;
+}
+
+.project-status {
+    font-size: 0.75rem;
+    color: #64748b;
+}
+
+.arrow-icon {
+    color: var(--text-muted);
+    opacity: 0;
+    transition: 0.2s;
+}
+
+.project-item:hover .arrow-icon {
+    opacity: 1;
+}
+
+/* --- Add Project Footer --- */
+.add-project-footer {
+    border-top: 1px solid #edf2ef;
+    padding-top: 1.5rem;
+}
+
+.input-container {
+    display: flex;
+    gap: 10px;
+}
+
+.modern-input {
+    flex-grow: 1;
+    padding: 0.75rem 1rem;
+    border: 2px solid #edf2ef;
+    border-radius: 10px;
+    font-family: var(--font-family);
+    transition: border-color 0.2s;
+}
+
+.modern-input:focus {
+    outline: none;
+    border-color: var(--text-muted);
+}
+
+.btn-add-action {
+    background-color: var(--accent-main);
+    color: white;
+    border: none;
+    padding: 0 1.5rem;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-main);
+}
+
+.btn-add-action:hover:not(:disabled) {
+    background-color: var(--accent-deep);
+}
+
+.btn-add-action:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

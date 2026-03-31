@@ -1,0 +1,37 @@
+<div class="edit-task-container">
+    <h3>Editar Tarea</h3>
+
+    <div class="form-group">
+        <label>Título</label>
+        <input [(ngModel)]="task.title" placeholder="Ej: Finalizar reporte" />
+
+        <label>Descripción</label>
+        <textarea [(ngModel)]="task.description" rows="4" placeholder="Detalles de la tarea..."></textarea>
+
+        <div class="row">
+            <div class="col">
+                <label>Estado</label>
+                <select [(ngModel)]="task.status">
+                    <option value="Pending">Pendiente</option>
+                    <option value="InProcess">En Proceso</option>
+                    <option value="Done">Finalizado</option>
+                </select>
+            </div>
+
+            <div class="col">
+                <label>Asignado</label>
+                <select [(ngModel)]="task.userId">
+                    <option [ngValue]="undefined">Sin asignar</option>
+                    <option *ngFor="let user of users" [ngValue]="user.id">
+                        {{ user.name }}
+                    </option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="actions">
+        <button class="btn-cancel" (click)="close()">Cancelar</button>
+        <button class="btn-save" (click)="save()">Guardar Cambios</button>
+    </div>
+</div>
